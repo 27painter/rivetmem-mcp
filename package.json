@@ -1,0 +1,63 @@
+{
+  "name": "rivetmem-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Local dual-track memory MCP server & CLI for AI coding agents (Markdown + SQLite FTS5 + Vector RRF + multi-provider OpenAI-compatible setup)",
+  "license": "MIT",
+  "author": "27painter",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/27painter/rivetmem-mcp.git"
+  },
+  "homepage": "https://github.com/27painter/rivetmem-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/27painter/rivetmem-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "memory",
+    "sqlite",
+    "fts5",
+    "rag",
+    "ai-agent",
+    "coding-agent",
+    "openai-compatible"
+  ],
+  "engines": {
+    "node": ">=24.19.0"
+  },
+  "bin": {
+    "rivetmem-mcp": "dist/src/index.js",
+    "rivetmem": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src/",
+    "prompts/",
+    "templates/",
+    "config.default.json",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "mcp": "node --no-warnings dist/src/index.js",
+    "cli": "node --no-warnings dist/src/cli.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --no-warnings --test dist/tests/*.test.js",
+    "check:env": "npm run build && node --no-warnings dist/scripts/check-env.js",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "prepublishOnly": "npm run build && npm run check:secrets"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "ulid": "^3.0.0",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.0"
+  }
+}

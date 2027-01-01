@@ -1,0 +1,12 @@
+{
+  "rivetmem-reminder": {
+    "enabled": false,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "npx -y -p rivetmem-mcp rivetmem hook-session-start",
+        "timeout": 5
+      }
+    ]
+  }
+}

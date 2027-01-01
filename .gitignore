@@ -1,0 +1,17 @@
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+
+# Derived index, raw inbox buffer & runtime logs (never commit)
+.memory/index/
+.memory/logs/
+.memory/raw-inbox/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Build & packaging artifacts
+node_modules/
+dist/
+*.tgz

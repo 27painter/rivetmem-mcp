@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "storage": {
+    "dirName": ".memory",
+    "rootPath": "",
+    "maxBootstrapBytes": 12000,
+    "defaultTokenBudget": 1800,
+    "maxTokenBudget": 4000,
+    "maxExpandedFullEntries": 3
+  },
+  "provider": {
+    "preset": "dashscope",
+    "apiKeyEnv": "RIVETMEM_API_KEY",
+    "baseUrlEnv": "RIVETMEM_BASE_URL",
+    "rerankUrlEnv": "RIVETMEM_RERANK_URL",
+    "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "sendEnableThinking": true,
+    "offline": false,
+    "timeoutMs": 5000
+  },
+  "dashscope": {
+    "apiKeyEnv": "DASHSCOPE_API_KEY",
+    "baseUrlEnv": "DASHSCOPE_BASE_URL",
+    "rerankUrlEnv": "DASHSCOPE_RERANK_URL",
+    "defaultBaseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "timeoutMs": 5000
+  },
+  "organizer": {
+    "enabled": true,
+    "asyncInProcess": true,
+    "model": "deepseek-v4.1-flash-1214",
+    "fallbackModel": "qwen3.8-flash",
+    "enableThinking": false,
+    "maxTokens": 1200,
+    "temperature": 0,
+    "timeoutMs": 12000,
+    "jsonRetryAttempts": 1,
+    "promptCache": {
+      "explicit": false
+    }
+  },
+  "reconciler": {
+    "enabled": false,
+    "model": "deepseek-v4.1-flash-1214",
+    "enableThinking": true,
+    "maxTokens": 2048,
+    "timeoutMs": 30000
+  },
+  "embedding": {
+    "enabled": true,
+    "modelId": "qwen3.7-text-embedding-flash",
+    "dimensions": 1024,
+    "batchSize": 10,
+    "timeoutMs": 5000
+  },
+  "rerank": {
+    "enabled": false,
+    "protocol": "dashscope-compatible",
+    "url": "",
+    "model": "qwen3.7-text-rerank",
+    "topKIn": 15,
+    "topNOut": 10,
+    "maxDocChars": 2000,
+    "timeoutMs": 5000,
+    "instruct": "Retrieve relevant software engineering memory entries that answer the query."
+  },
+  "retrieval": {
+    "ftsTopK": 20,
+    "vecTopK": 20,
+    "rrfK": 60,
+    "ftsWeight": 0.55,
+    "vecWeight": 0.45,
+    "scopeBoost": 1.15,
+    "supersededMultiplier": 0.6,
+    "progressHalfLifeDays": 30,
+    "progressDecayFloor": 0.75
+  },
+  "circuitBreaker": {
+    "failureThreshold": 3,
+    "cooldownMs": 300000
+  },
+  "budget": {
+    "dailyMaxCny": 2.0,
+    "pricingNote": "Local reference estimate only; verify against your provider billing console.",
+    "pricingCnyPer1M": {
+      "deepseek-v4.1-flash-1214": {
+        "inPeak": 2.0,
+        "inOffPeak": 1.0,
+        "outPeak": 8.0,
+        "outOffPeak": 4.0,
+        "cachedPeak": 0.04,
+        "cachedOffPeak": 0.02
+      },
+      "qwen3.8-flash": {
+        "inPeak": 0.8,
+        "inOffPeak": 0.8,
+        "outPeak": 2.7,
+        "outOffPeak": 2.7,
+        "cachedPeak": 0.1,
+        "cachedOffPeak": 0.1
+      },
+      "qwen3.7-text-embedding-flash": {
+        "inPeak": 0.125,
+        "inOffPeak": 0.125,
+        "outPeak": 0,
+        "outOffPeak": 0
+      },
+      "qwen3.7-text-rerank": {
+        "inPeak": 0.5,
+        "inOffPeak": 0.5,
+        "outPeak": 0,
+        "outOffPeak": 0
+      },
+      "gpt-4o-mini": {
+        "inPeak": 1.1,
+        "inOffPeak": 1.1,
+        "outPeak": 4.4,
+        "outOffPeak": 4.4,
+        "cachedPeak": 0.55,
+        "cachedOffPeak": 0.55
+      },
+      "text-embedding-3-small": {
+        "inPeak": 0.15,
+        "inOffPeak": 0.15,
+        "outPeak": 0,
+        "outOffPeak": 0
+      }
+    }
+  }
+}

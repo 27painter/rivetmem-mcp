@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "rivetmem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "rivetmem-mcp"
+      ]
+    }
+  }
+}
