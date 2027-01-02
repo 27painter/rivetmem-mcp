@@ -27,6 +27,7 @@ import {
   writePinnedFile,
   type MemoryPaths,
 } from "../core/index.js";
+import { extractTailReminders } from "../core/tail-reminders.js";
 import {
   DashScopeChatClient,
   DashScopeEmbeddingClient,
@@ -253,23 +254,7 @@ export class EntryNotFoundError extends Error {
   }
 }
 
-export function extractTailReminders(redlinesMarkdown: string): string[] {
-  const lines = redlinesMarkdown.replace(/\r\n/g, "\n").split("\n");
-  const startIdx = lines.findIndex((l) => /^##\s+TAIL_REMINDERS/i.test(l.trim()));
-  if (startIdx === -1) return [];
-
-  const reminders: string[] = [];
-  for (let i = startIdx + 1; i < lines.length; i++) {
-    const trimmed = lines[i]!.trim();
-    if (trimmed.startsWith("## ")) break;
-    const match = /^(?:\d+[.)]|[-*])\s+(.+)$/.exec(trimmed);
-    if (match && match[1]) {
-      reminders.push(match[1].trim());
-      if (reminders.length >= 5) break;
-    }
-  }
-  return reminders;
-}
+export { extractTailReminders };
 
 function truncateUtf8(text: string, maxBytes: number): { text: string; truncated: boolean } {
   const buf = Buffer.from(text, "utf8");

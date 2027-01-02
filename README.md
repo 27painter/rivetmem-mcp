@@ -159,6 +159,7 @@ rivetmem usage --workspace <dir>
 rivetmem doctor --workspace <dir>
 rivetmem search <query> --workspace <dir> [--include-superseded]
 rivetmem hook-session-start
+rivetmem hook antigravity <session-start|pre-invocation|stop>
 rivetmem install --ide antigravity
 ```
 
