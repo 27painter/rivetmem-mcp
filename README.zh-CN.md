@@ -69,6 +69,8 @@ rivetmem install --ide antigravity
 
 > 通过 `npx -p rivetmem-mcp` 临时运行安装命令也可用，但插件运行时会引用该次包缓存路径；缓存被清理或包位置变化后请重新执行 `rivetmem install --ide antigravity`。
 
+> Stop 轻量捕获默认关闭。需要时在项目 `.memory/config.json` 或 `~/.rivetmem/config.json` 中设置 `{"hooks":{"stopCapture":true}}` 开启；捕获候选写入 `.memory/raw-inbox/pending-*.jsonl`，随后运行 `rivetmem organize --workspace <项目绝对路径>` 归并。
+
 其他 MCP 客户端（**Claude Desktop**、**Cursor**、**Windsurf** 等）仍可手动粘贴：
 
 ```json

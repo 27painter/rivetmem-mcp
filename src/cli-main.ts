@@ -10,8 +10,8 @@ import {
   checkEmbeddingLock,
   executeReindexForce,
   initMemoryWorkspace,
+  organizePendingStopCandidates,
   planReindex,
-  processOrganizeQueue,
   rebuildIndexFromMarkdown,
   resolveMemoryPaths,
   runReconcile,
@@ -378,7 +378,7 @@ async function main(): Promise<void> {
             usageLedger,
           })
         : null;
-      const result = await processOrganizeQueue({
+      const result = await organizePendingStopCandidates({
         paths,
         db,
         config: runtime.config,

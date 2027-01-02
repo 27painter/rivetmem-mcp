@@ -69,6 +69,8 @@ The command detects/creates `~/.gemini/config`, copies the plugin to `~/.gemini/
 
 > Running the installer through `npx -p rivetmem-mcp` also works, but the plugin references that package cache path at runtime; re-run `rivetmem install --ide antigravity` if the cache is cleared or the package moves.
 
+> Stop capture is opt-in and disabled by default. Enable it with `{"hooks":{"stopCapture":true}}` in project `.memory/config.json` or `~/.rivetmem/config.json`; candidates are written to `.memory/raw-inbox/pending-*.jsonl` and merged by `rivetmem organize --workspace <abs-project-path>`.
+
 Other MCP clients (**Claude Desktop**, **Cursor**, **Windsurf**, etc.) can still use the manual snippet:
 
 ```json

@@ -79,6 +79,9 @@
     "failureThreshold": 3,
     "cooldownMs": 300000
   },
+  "hooks": {
+    "stopCapture": false
+  },
   "budget": {
     "dailyMaxCny": 2.0,
     "pricingNote": "Local reference estimate only; verify against your provider billing console.",

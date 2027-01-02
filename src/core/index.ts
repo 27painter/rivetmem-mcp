@@ -122,6 +122,12 @@ export {
   type RecordDynamicMemoryResult,
 } from "./organizer.js";
 export {
+  organizePendingStopCandidates,
+  type OrganizePendingResult,
+  type PendingMergeStats,
+  type PendingStopCandidate,
+} from "./stop-merge.js";
+export {
   ReconcileResponseSchema,
   loadReconcilerSystemPrompt,
   runReconcile,

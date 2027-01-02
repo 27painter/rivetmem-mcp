@@ -2,6 +2,7 @@ import {
   runAntigravityPreInvocationHook,
   runAntigravitySessionStartHook,
 } from "./hooks/antigravity.js";
+import { runAntigravityStopHook } from "./hooks/stop-capture.js";
 
 const USAGE = "Usage: rivetmem hook antigravity <session-start|pre-invocation|stop>\n";
 
@@ -22,8 +23,7 @@ export async function runHookCli(args: string[]): Promise<void> {
     return;
   }
   if (event === "stop") {
-    // Stop capture lands in the C batch; keep the hook fail-open for now.
-    process.stdout.write("{}\n");
+    process.stdout.write(`${runAntigravityStopHook()}\n`);
     return;
   }
   process.stderr.write(USAGE);

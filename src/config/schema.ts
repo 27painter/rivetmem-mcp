@@ -125,6 +125,11 @@ export const AppConfigSchema = z.object({
       cooldownMs: z.number().int().positive().default(300000),
     })
     .default({}),
+  hooks: z
+    .object({
+      stopCapture: z.boolean().default(false),
+    })
+    .default({}),
   budget: z
     .object({
       dailyMaxCny: z.number().positive().default(2.0),
