@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "rivetmem",
+  "displayName": "RivetMem",
+  "version": "1.0.0",
+  "description": "Local dual-track project memory for Antigravity: pinned specs, redlines and checkpoints, searchable Markdown + SQLite FTS5/vector recall, and secret-guarded writes.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "27painter",
+    "url": "https://github.com/27painter"
+  },
+  "homepage": "https://github.com/27painter/rivetmem-mcp",
+  "repository": "https://github.com/27painter/rivetmem-mcp",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "mcp",
+    "antigravity",
+    "local-first",
+    "sqlite",
+    "fts5"
+  ],
+  "suggestedPrompts": [
+    "Load this project's rivetmem bootstrap and summarize the active checkpoint",
+    "Search project memory for the decision about this module"
+  ]
+}

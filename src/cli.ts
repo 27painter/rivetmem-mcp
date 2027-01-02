@@ -20,6 +20,7 @@ import {
   syncEntriesIncremental,
 } from "./core/index.js";
 import { runHookSessionStart } from "./hook-session-start.js";
+import { installAntigravityPlugin } from "./install.js";
 import {
   DashScopeChatClient,
   DashScopeEmbeddingClient,
@@ -78,6 +79,7 @@ function printHelp(): void {
     "  rivetmem doctor --workspace <dir>",
     "  rivetmem search <query> --workspace <dir> [--include-superseded]",
     "  rivetmem hook-session-start",
+    "  rivetmem install --ide antigravity",
     "",
     "Options:",
     "  -h, --help      Show help",
@@ -103,6 +105,25 @@ async function main(): Promise<void> {
 
   if (command === "hook-session-start") {
     runHookSessionStart();
+    return;
+  }
+
+  if (command === "install") {
+    const inlineIde = args
+      .find((arg) => arg.startsWith("--ide="))
+      ?.slice("--ide=".length);
+    const ide = getFlagValue(args, "--ide") ?? inlineIde;
+    if (ide !== "antigravity") {
+      process.stderr.write("Usage: rivetmem install --ide antigravity\n");
+      process.exitCode = 1;
+      return;
+    }
+    const result = installAntigravityPlugin();
+    printJson({
+      command: "install",
+      ok: true,
+      ...result,
+    });
     return;
   }
 

@@ -53,9 +53,23 @@ npx -p rivetmem-mcp rivetmem setup --lang zh
 
 向导默认**只**将非敏感配置写入 `~/.rivetmem/config.json`，不将 API Key 落盘；你可以按提示配置环境变量，或在向导中主动选择保存到本机用户目录 `~/.rivetmem/credentials.json`（绝不会写入项目 `.memory/` 或 Git）。
 
-### 2. 挂载到 MCP 客户端
+### 2. 安装到 Antigravity
 
-将以下配置粘贴到你的 MCP 客户端（**Antigravity**、**Claude Desktop**、**Cursor**、**Windsurf** 等）：
+先确保 Node.js `>= 24.19.0` 且 `rivetmem` 命令可用（如 `npm install -g rivetmem-mcp`），然后一条命令安装 Antigravity 插件（安装命令会校验当前 Node 版本，不满足时明确报错退出）：
+
+```bash
+rivetmem install --ide antigravity
+```
+
+该命令会检测并创建 `~/.gemini/config`，将插件复制到 `~/.gemini/config/plugins/rivetmem/`（含 `.antigravity-plugin/plugin.json`、`mcp_config.json`、`hooks.json`、`rules/AGENTS.md` 与 `skills/rivetmem-recall/SKILL.md`），以检测到的 Node 绝对路径写入 MCP 配置与安装副本的 `hooks.json`（仓库模板仍保留相对 `node` 写法），并把 `rivetmem` 条目**合并**进 `~/.gemini/config/mcp_config.json`：
+
+- 保留 `rea` 等既有 MCP 条目及其他顶层配置；读取已有配置兼容 UTF-8 BOM；修改已有配置前自动生成 `mcp_config.json.bak.<本地时间戳>` 备份。
+- 重复执行幂等；旧的指向 npm 全局副本的 `rivetmem` 条目会被指向已安装插件（运行时加载当前包 `dist`）的新条目替换。
+- 命令结束会打印校验命令：运行 `agy plugin list` 确认 `rivetmem` 在列；重启或新开会话后应能列出 `mcp__rivetmem__*` 工具。
+
+> 通过 `npx -p rivetmem-mcp` 临时运行安装命令也可用，但插件运行时会引用该次包缓存路径；缓存被清理或包位置变化后请重新执行 `rivetmem install --ide antigravity`。
+
+其他 MCP 客户端（**Claude Desktop**、**Cursor**、**Windsurf** 等）仍可手动粘贴：
 
 ```json
 {
@@ -145,6 +159,7 @@ rivetmem usage --workspace <dir>
 rivetmem doctor --workspace <dir>
 rivetmem search <query> --workspace <dir> [--include-superseded]
 rivetmem hook-session-start
+rivetmem install --ide antigravity
 ```
 
 ---

@@ -33,6 +33,7 @@
   },
   "files": [
     "dist/src/",
+    "antigravity-plugin/",
     "prompts/",
     "templates/",
     "config.default.json",

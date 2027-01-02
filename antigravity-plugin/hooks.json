@@ -1,0 +1,26 @@
+{
+  "rivetmem": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./bin/rivetmem-hook.mjs session-start",
+        "timeout": 5
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./bin/rivetmem-hook.mjs pre-invocation",
+        "timeout": 5
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./bin/rivetmem-hook.mjs stop",
+        "timeout": 10
+      }
+    ]
+  }
+}

@@ -53,9 +53,23 @@ npx -p rivetmem-mcp rivetmem setup
 
 The wizard writes your non-sensitive preferences to `~/.rivetmem/config.json`. By default, API keys are **not** written to disk — set them as environment variables (or optionally opt into saving them locally to `~/.rivetmem/credentials.json`, never inside your project repo).
 
-### 2. Add to Your MCP Client
+### 2. Install into Antigravity
 
-Paste this into your MCP client config (**Antigravity**, **Claude Desktop**, **Cursor**, **Windsurf**, etc.):
+Make sure Node.js `>= 24.19.0` is available and the `rivetmem` CLI is installed (for example `npm install -g rivetmem-mcp`), then install the Antigravity plugin with one command (the installer checks the current Node version and exits with a clear error if it is too old):
+
+```bash
+rivetmem install --ide antigravity
+```
+
+The command detects/creates `~/.gemini/config`, copies the plugin to `~/.gemini/config/plugins/rivetmem/` (`.antigravity-plugin/plugin.json`, `mcp_config.json`, `hooks.json`, `rules/AGENTS.md`, and `skills/rivetmem-recall/SKILL.md`), writes the detected absolute Node path into the MCP config and the installed copy of `hooks.json` (the repository template keeps the relative `node` form), and **merges** a `rivetmem` entry into `~/.gemini/config/mcp_config.json`:
+
+- Existing MCP entries such as `rea` and unrelated top-level settings are preserved; an existing config may use a UTF-8 BOM; a `mcp_config.json.bak.<local timestamp>` backup is created before modifying an existing config.
+- Re-running the command is idempotent; a stale `rivetmem` entry pointing at the npm global copy is replaced by the new entry pointing at the installed plugin (which loads the current package's `dist` at runtime).
+- The command prints verification commands. Run `agy plugin list` to confirm `rivetmem` is listed; after restarting or opening a new conversation, the `mcp__rivetmem__*` tools should be available.
+
+> Running the installer through `npx -p rivetmem-mcp` also works, but the plugin references that package cache path at runtime; re-run `rivetmem install --ide antigravity` if the cache is cleared or the package moves.
+
+Other MCP clients (**Claude Desktop**, **Cursor**, **Windsurf**, etc.) can still use the manual snippet:
 
 ```json
 {
@@ -145,6 +159,7 @@ rivetmem usage --workspace <dir>
 rivetmem doctor --workspace <dir>
 rivetmem search <query> --workspace <dir> [--include-superseded]
 rivetmem hook-session-start
+rivetmem install --ide antigravity
 ```
 
 ---
