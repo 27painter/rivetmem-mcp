@@ -1,6 +1,6 @@
 {
   "name": "rivetmem-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "Local dual-track memory MCP server & CLI for AI coding agents (Markdown + SQLite FTS5 + Vector RRF + multi-provider OpenAI-compatible setup)",
   "license": "MIT",

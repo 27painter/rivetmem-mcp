@@ -46,7 +46,7 @@ function readPackageVersion(): string {
   } catch {
     // Fallback below
   }
-  return "1.0.0";
+  return "1.1.0";
 }
 
 function getFlagValue(args: string[], flag: string): string | undefined {

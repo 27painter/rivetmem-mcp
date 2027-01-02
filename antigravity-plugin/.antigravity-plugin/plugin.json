@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "rivetmem",
   "displayName": "RivetMem",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Local dual-track project memory for Antigravity: pinned specs, redlines and checkpoints, searchable Markdown + SQLite FTS5/vector recall, and secret-guarded writes.",
   "logo": "assets/logo.svg",
   "author": {

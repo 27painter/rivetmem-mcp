@@ -28,7 +28,7 @@ function readPackageVersion(): string {
   } catch {
     // Fallback below
   }
-  return "1.0.0";
+  return "1.1.0";
 }
 
 process.on("unhandledRejection", (reason) => {
